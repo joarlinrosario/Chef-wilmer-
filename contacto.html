@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto</title>
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="icon" href="img/icon.png">
+
+</head>
+
+<body>
+
+<div class="menu-btn" id="btnMenu">☰</div>
+<div class="logo">
+  <img src="img/logo.png" alt="Logo Chef Wilmer">
+</div>
+
+<div class="sidebar" id="sidebar">
+<a href="index.html">Inicio</a>
+<a href="menu.html">Menú</a>
+<a href="contacto.html">Contacto</a>
+</div>
+
+<div class="overlay-menu" id="overlay"></div>
+
+<section class="contact-pro">
+
+<h2>Reserva tu Experiencia</h2>
+<p class="contact-sub">Completa el formulario y te contactamos por WhatsApp</p>
+
+<form id="formReserva">
+
+<input type="text" id="nombre" placeholder="Nombre" required>
+<input type="email" id="correo" placeholder="Correo" required>
+<input type="tel" id="telefono" placeholder="Teléfono" required>
+
+<select id="servicio">
+  <option value="">Tipo de servicio</option>
+  <option>Chef a domicilio</option>
+  <option>Evento privado</option>
+  <option>Cena romántica</option>
+</select>
+
+<textarea id="mensaje" placeholder="Detalles (fecha, personas, etc.)"></textarea>
+
+<button type="submit">Enviar Reserva</button>
+
+</form>
+
+<a href="https://wa.me/18294611216" class="btn btn-secondary whatsapp-contact" target="_blank">
+Contactar directo por WhatsApp
+</a>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+const btn = document.getElementById("btnMenu");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+btn.onclick = () => {
+sidebar.classList.add("open");
+overlay.classList.add("show");
+};
+
+overlay.onclick = () => {
+sidebar.classList.remove("open");
+overlay.classList.remove("show");
+};
+
+// 🔥 FORMULARIO A WHATSAPP
+document.getElementById("formReserva").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let nombre = document.getElementById("nombre").value;
+  let correo = document.getElementById("correo").value;
+  let telefono = document.getElementById("telefono").value;
+  let servicio = document.getElementById("servicio").value;
+  let mensaje = document.getElementById("mensaje").value;
+
+  let texto = `Hola, quiero hacer una reserva:%0A
+Nombre: ${nombre}%0A
+Correo: ${correo}%0A
+Teléfono: ${telefono}%0A
+Servicio: ${servicio}%0A
+Detalles: ${mensaje}`;
+
+  let numero = "18294611216";
+  let url = `https://wa.me/${numero}?text=${texto}`;
+
+  window.open(url, "_blank");
+});
+
+});
+</script>
+
+</body>
+</html>

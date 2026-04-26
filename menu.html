@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Menú</title>
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="icon" href="img/icon.png"> 
+</head>
+
+<body>
+
+<div class="menu-btn" id="btnMenu">☰</div>
+<div class="logo">
+  <img src="img/logo.png" alt="Logo Chef Wilmer">
+</div>
+<div class="sidebar" id="sidebar">
+<a href="index.html">Inicio</a>
+<a href="menu.html">Menú</a>
+<a href="contacto.html">Contacto</a>
+</div>
+
+<div class="overlay-menu" id="overlay"></div>
+
+<section class="menu-pro">
+
+<h2>Menú Gourmet</h2>
+<p class="menu-sub">Platos exclusivos preparados por el Chef Wilmer</p>
+
+<div class="cards">
+
+<!-- PLATO 1 -->
+<div class="card">
+<img src="img/risoto.png">
+<h3>Risotto de Mariscos</h3>
+<p>Arroz cremoso con mariscos frescos</p>
+<span>RD$950</span>
+<button onclick="ordenar('Risotto de Mariscos - RD$950')">Ordenar</button>
+</div>
+
+<!-- PLATO 2 -->
+<div class="card">
+<img src="img/filete.png">
+<h3>Filete Mignon</h3>
+<p>Carne premium con guarnición especial</p>
+<span>RD$1,200</span>
+<button onclick="ordenar('Filete Mignon - RD$1200')">Ordenar</button>
+</div>
+
+<!-- NUEVOS PLATOS DOMINICANOS 🔥 -->
+<div class="card">
+<img src="img/mofongo.png">
+<h3>Mofongo de Camarones</h3>
+<p>Mofongo relleno con camarones en salsa</p>
+<span>RD$700</span>
+<button onclick="ordenar('Mofongo de Camarones - RD$700')">Ordenar</button>
+</div>
+
+<div class="card">
+<img src="img/churrasco.png">
+<h3>Churrasco</h3>
+<p>Carne a la parrilla con chimichurri</p>
+<span>RD$950</span>
+<button onclick="ordenar('Churrasco - RD$950')">Ordenar</button>
+</div>
+
+</div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+const btn = document.getElementById("btnMenu");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+btn.onclick = () => {
+sidebar.classList.add("open");
+overlay.classList.add("show");
+};
+
+overlay.onclick = () => {
+sidebar.classList.remove("open");
+overlay.classList.remove("show");
+};
+});
+
+// 🔥 ORDENAR POR WHATSAPP (MEJORADO)
+function ordenar(plato){
+let numero = "18294611216";
+let mensaje = encodeURIComponent("Hola, quiero pedir: " + plato);
+let url = "https://wa.me/" + numero + "?text=" + mensaje;
+window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>

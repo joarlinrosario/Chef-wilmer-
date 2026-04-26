@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chef Wilmer</title>
+
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="icon" href="img/icon.png"> 
+</head>
+
+<body>
+
+<div class="menu-btn" id="btnMenu">☰</div>
+
+<div class="logo">
+  <img src="img/logo.png">
+</div>
+
+<div class="sidebar" id="sidebar">
+<a href="index.html">Inicio</a>
+<a href="menu.html">Menú</a>
+<a href="contacto.html">Contacto</a>
+</div>
+
+<div class="overlay-menu" id="overlay"></div>
+
+<section class="hero">
+<div class="hero-content">
+<h1>Chef Wilmer Taveraz</h1>
+<p class="subtitle">Experiencia y Sabor de Lujo</p>
+
+<div class="buttons">
+<a href="menu.html" class="btn">Ver Menú</a>
+<a href="https://wa.me/18294611216" class="btn" target="_blank">Reservar por WhatsApp</a>
+</div>
+<!-- 🔥 INFO QUE FALTABA -->
+<p class="info">
+Chef del Hotel Gran Jimenoa | 8 años de experiencia | 31 años de edad
+</p>
+
+</div>
+</section>
+
+<a href="https://wa.me/18294611216" class="whatsapp">💬</a>
+
+<script>
+const btn = document.getElementById("btnMenu");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+btn.onclick = () => {
+sidebar.classList.add("open");
+overlay.classList.add("show");
+};
+
+overlay.onclick = () => {
+sidebar.classList.remove("open");
+overlay.classList.remove("show");
+};
+</script>
+
+
+</body>
+</html>
